@@ -21,6 +21,22 @@ type Movie {
     isInTheaters: Boolean!
 }
 
+input UserInput {
+     name: String!
+    username: String!
+    age: Int!
+    nationality: Nationality = Indian
+}
+
+input updateUserIput{
+    id: ID!
+    newUsername: String!
+}
+type Mutation {
+    createUser(input: UserInput):User!
+    updateUsername(input: updateUserIput): User
+    deleteUser(id: ID!):User
+}
 
 enum Nationality {
     American

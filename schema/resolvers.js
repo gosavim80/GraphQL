@@ -28,6 +28,36 @@ const resolvers = {
            favouriteMovies: () =>{
                 return _.filter(MovieList , (movie)=>movie.yearOfPublication > 2005 && movie.yearOfPublication<=2010);
            }
+        },
+        Mutation:{
+            createUser: (parent,args) =>{
+                const user = args.input;
+                const lastId = UserList[UserList.length - 1].id;
+                user.id = lastId + 1; // Assign a new ID based on the last user's ID
+                UserList.push(user); // Add the new user to the UserList
+                return user; // Return the newly created user
+            },
+            updateUsername:(parent,args) =>{
+                const {id,newUsername} = args.input;
+               let userUpdated ;
+                UserList.forEach((user) => {
+                    if (Number(user.id) === Number(id)) {
+                        user.username = newUsername; // Update the username
+userUpdated = user; // Store the updated user
+                    }
+                  
+                });
+            return userUpdated; // Return the updated user
+                // Return the updated user  
+                // return _.find(UserList, { id: Number(id) }); 
+                
+            },
+            deleteUser : (parent,args) =>{
+                const id = args.id;
+                _.remove(UserList,(user)=>Number(user.id) === Number(id));
+                return null;
+            }
+
         }
 }
 
